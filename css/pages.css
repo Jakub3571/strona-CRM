@@ -772,3 +772,12 @@ body{background:#fff} .ui-icon{width:28px;height:28px;flex:none;display:block}.s
 
 .page-polityka-prywatnosci .privacy-content{grid-template-columns:minmax(0,880px);justify-content:center;column-gap:0}
 .page-polityka-prywatnosci .privacy-lead{margin-bottom:28px}
+/* Opinie jako tekst + formularz opinii (B13) */
+.reviews-text { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 1.5rem; }
+.review-card { background: var(--karta, #fff); border: 1px solid var(--ramka, #cbd5e1); border-radius: 12px; padding: 1rem; }
+.review-card p { margin: 0.35rem 0; }
+.review-meta { font-size: 0.75rem; opacity: 0.6; }
+.review-add { margin-top: 1.5rem; }
+.review-add summary { cursor: pointer; font-weight: 600; }
+.review-form { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; max-width: 34rem; }
+.review-form input, .review-form textarea { padding: 0.625rem 0.75rem; border: 1px solid var(--ramka, #cbd5e1); border-radius: 8px; font: inherit; width: 100%; }

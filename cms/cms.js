@@ -47,6 +47,7 @@ async function load() {
   content.copy = content.copy || {};
   content.stats = content.stats || {};
   content.images = content.images || {};
+  content.reviews = Array.isArray(content.reviews) ? content.reviews : [];
 
   status("Wczytywanie stron…");
   await Promise.all(
@@ -80,6 +81,7 @@ async function load() {
   $("#stat-retention").value = content.stats.retention ?? "";
 
   renderNav();
+  renderReviews();
   status("Gotowe — wybierz stronę z lewej, edytuj pola i kliknij „Zapisz zmiany”.");
   selectPage("/");
 }
@@ -213,7 +215,7 @@ function buildJson() {
     const v = $(id).value.trim();
     if (v !== "") stats[key] = Number(v);
   }
-  return { copy, stats, images };
+  return { ...content, copy, stats, images, reviews: collectReviews() };
 }
 
 $("#save").addEventListener("click", async () => {
@@ -289,3 +291,43 @@ $("#restore").addEventListener("click", () => {
 });
 
 load();
+
+// --- Opinie (content.json -> sekcja "Opinie o nas" na stronie głównej) ---
+function collectReviews() {
+  return (content.reviews || []).map((r) => ({ author: (r.author || "").trim(), text: (r.text || "").trim() }))
+    .filter((r) => r.author || r.text);
+}
+
+function renderReviews() {
+  const box = $("#reviews");
+  if (!box) return;
+  box.replaceChildren();
+  (content.reviews || []).forEach((rv, i) => {
+    const row = document.createElement("div");
+    row.className = "cms-field cms-review-row";
+    const a = document.createElement("input");
+    a.placeholder = "Autor (np. Mama Kuby)";
+    a.value = rv.author || "";
+    const t = document.createElement("textarea");
+    t.placeholder = "Treść opinii";
+    t.value = rv.text || "";
+    const del = document.createElement("button");
+    del.type = "button";
+    del.textContent = "Usuń";
+    a.addEventListener("input", () => { content.reviews[i].author = a.value; renderChanges(); });
+    t.addEventListener("input", () => { content.reviews[i].text = t.value; renderChanges(); });
+    del.addEventListener("click", () => { content.reviews.splice(i, 1); renderReviews(); renderChanges(); });
+    row.append(a, t, del);
+    box.append(row);
+  });
+}
+
+const reviewAddBtn = $("#review-add");
+if (reviewAddBtn) {
+  reviewAddBtn.addEventListener("click", () => {
+    content.reviews = content.reviews || [];
+    content.reviews.push({ author: "", text: "" });
+    renderReviews();
+    renderChanges();
+  });
+}

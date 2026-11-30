@@ -49,3 +49,62 @@
     if (rep && img.src !== rep) img.src = rep;
   });
 })();
+
+// Opinie jako tekst pod zrzutami (B13) + formularz wystawiania opinii (POST /api/opinia -> mail na biuro).
+(async () => {
+  let content = {};
+  try {
+    const r = await fetch("/content.json", { cache: "no-store" });
+    if (r.ok) content = await r.json();
+  } catch (_) {}
+  const box = document.getElementById("reviews-text");
+  const reviews = Array.isArray(content.reviews) ? content.reviews : [];
+  if (box) {
+    for (const rv of reviews) {
+      if (!rv || !(rv.author || rv.text)) continue;
+      const card = document.createElement("article");
+      card.className = "review-card";
+      const who = document.createElement("strong");
+      who.textContent = rv.author || "Klient";
+      const txt = document.createElement("p");
+      txt.textContent = rv.text || "";
+      const meta = document.createElement("span");
+      meta.className = "review-meta";
+      meta.textContent = "opinia ze strony";
+      card.append(who, txt, meta);
+      box.append(card);
+    }
+  }
+  const form = document.getElementById("review-form");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("review-status");
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      try {
+        const r = await fetch("/api/opinia", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: form.elements.name.value,
+            text: form.elements.text.value,
+            website: form.elements.website.value,
+            page: location.pathname,
+          }),
+        });
+        const res = await r.json().catch(() => ({}));
+        if (r.ok && res.ok) {
+          status.textContent = "Dziękujemy! Opinia dotarła do nas — pokażemy ją na stronie po weryfikacji.";
+          form.reset();
+        } else {
+          status.textContent = res.error || "Nie udało się wysłać — spróbuj później.";
+        }
+      } catch (_) {
+        status.textContent = "Brak połączenia — spróbuj później.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+})();
