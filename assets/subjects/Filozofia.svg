@@ -5,7 +5,7 @@
 <g transform="translate(120 110)">
 <rect width="190" height="140" rx="10" fill="#FFFFFF" stroke="#CBDCCF" stroke-width="5"/>
 <path d="M20 34 L95 10 L170 34 Z" fill="#E8E0D0"/>
-<rect x="20" y="34" width="150" height="10" fill="#E8E0D0"/>
+<rect x="20" y="34" width="150" height="10" fill="#F8E0D0"/>
 <g fill="#F5EFE3">
 <rect x="28" y="50" width="16" height="52"/>
 <rect x="54" y="50" width="16" height="52"/>
@@ -25,7 +25,7 @@
 <rect x="300" y="571" width="26" height="125" rx="8" fill="#6E4629"/>
 <rect x="874" y="571" width="26" height="125" rx="8" fill="#6E4629"/>
 <rect x="805" y="503" width="46" height="42" rx="9" fill="#FFFFFF" stroke="#CBDCCF" stroke-width="4"/>
-<path d="M851 514 q24 4 0 22" fill="none" stroke="#CBDCCF" stroke-width="6"/>
+<path d="M851 514 q24 4 0 22" fill="none" stroke="#CBDCCFb stroke-width="6"/>
 <g transform="translate(270 470)">
 <rect x="0" y="30" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#CBDCCF" stroke-width="4"/>
 <text x="24" y="63" font-family="Georgia, serif" font-size="30" fill="#2F6B45">α β γ</text>
