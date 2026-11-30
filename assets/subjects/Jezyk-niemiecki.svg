@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Ilustracja lekcji online języka niemieckiego">
+<rect width="1200" height="800" rx="48" fill="#EAF4EC"/>
+<circle cx="1060" cy="150" r="110" fill="#D8EBDD"/>
+<circle cx="130" cy="650" r="85" fill="#D8EBDD"/>
+<g transform="translate(140 120)">
+<rect width="200" height="150" rx="10" fill="#FFFFFF" stroke="#CBDCCF" stroke-width="5"/>
+<rect x="22" y="100" width="156" height="30" fill="#E8E0D0"/>
+<rect x="22" y="62" width="156" height="12" fill="#E8E0D0"/>
+<g fill="#F5EFE3">
+<rect x="30" y="76" width="15" height="52"/>
+<rect x="57" y="76" width="15" height="52"/>
+<rect x="84" y="76" width="15" height="52"/>
+<rect x="111" y="76" width="15" height="52"/>
+<rect x="138" y="76" width="15" height="52"/>
+<rect x="163" y="76" width="12" height="52"/>
+</g>
+<rect x="22" y="28" width="156" height="12" fill="#E8E0D0"/>
+<rect x="60" y="14" width="80" height="14" rx="4" fill="#E8E0D0"/>
+<circle cx="100" cy="10" r="7" fill="#D9A441"/>
+</g>
+<g transform="translate(880 95)">
+<rect width="170" height="38" rx="8" fill="#1A1A1A"/>
+<rect y="38" width="170" height="38" fill="#DD0000"/>
+<rect y="76" width="170" height="38" rx="8" fill="#FFCE00"/>
+<rect width="170" height="114" rx="8" fill="none" stroke="#00000022" stroke-width="3"/>
+</g>
+<g transform="translate(95 480)">
+<path d="M5 100 Q-25 40 -8 0 Q14 42 5 100 Z" fill="#4C8C5C"/>
+<path d="M15 100 Q48 50 38 8 Q14 48 15 100 Z" fill="#2F6B45"/>
+<rect x="-12" y="100" width="64" height="52" rx="10" fill="#8B5E3C"/>
+</g>
+<rect x="250" y="545" width="700" height="26" rx="13" fill="#8B5E3C"/>
+<rect x="300" y="571" width="26" height="125" rx="8" fill="#6E4629"/>
+<rect x="874" y="571" width="26" height="125" rx="8" fill="#6E4629"/>
+<rect x="805" y="503" width="46" height="42" rx="9" fill="#FFFFFF" stroke="#CBDCCF" stroke-width="4"/>
+<path d="M851 514 q24 4 0 22" fill="none" stroke="#CBDCCF" stroke-width="6"/>
+<rect x="268" y="511" width="150" height="34" rx="8" fill="#C0392B"/>
+<rect x="280" y="481" width="150" height="30" rx="8" fill="#3E6FB0"/>
+<rect x="292" y="455" width="140" height="26" rx="8" fill="#D9A441"/>
+<text x="340" y="534" font-family="Verdana, Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">DE</text>
+<circle cx="665" cy="352" r="58" fill="#F2C9A0"/>
+<path d="M607 352 a58 58 0 0 1 116 0 Z" fill="#5B3A29"/>
+<rect x="595" y="414" width="150" height="132" rx="46" fill="#2F6B45"/>
+<rect x="375" y="395" width="255" height="152" rx="12" fill="#3A3F44"/>
+<rect x="387" y="407" width="231" height="128" rx="8" fill="#BBD9F2"/>
+<circle cx="512" cy="462" r="27" fill="#F2C9A0"/>
+<path d="M485 462 a27 27 0 0 1 54 0 Z" fill="#5B3A29"/>
+<rect x="355" y="547" width="295" height="16" rx="8" fill="#2C3136"/>
+<rect x="645" y="175" width="195" height="72" rx="36" fill="#FFFFFF" stroke="#2F6B45" stroke-width="5"/>
+<path d="M685 247 l-16 36 l44 -32 z" fill="#FFFFFF" stroke="#2F6B45" stroke-width="5"/>
+<text x="672" y="224" font-family="Verdana, Arial, sans-serif" font-size="36" font-weight="bold" fill="#2F6B45">Hallo!</text>
+</svg>
