@@ -15,7 +15,22 @@
     "post-p2": "Jedna lekcja w tygodniu przez cały semestr daje więcej niż dziesięć lekcji przed klasówką. Stały rytm buduje nawyk i pewność siebie.",
     "post-h3c": "Indywidualne tempo",
     "post-p3": "Na lekcji 1:1 tempo dopasowuje się do ucznia: nadrabiasz zaległości albo przyspieszasz — bez czekania na klasę.",
-    "post-a1": "Wróć do wszystkich artykułów"
+    "post-a1": "Wróć do wszystkich artykułów",
+    "home-a54": "Historia",
+    "home-strong54": "Historia",
+    "home-small54": "Podstawa i rozszerzenie",
+    "home-a55": "WOS",
+    "home-strong55": "WOS",
+    "home-small55": "Podstawa i rozszerzenie",
+    "home-a56": "Język francuski",
+    "home-strong56": "Język francuski",
+    "home-small56": "Poziom podstawowy",
+    "home-a57": "Przyroda",
+    "home-strong57": "Przyroda",
+    "home-small57": "Szkoła podstawowa",
+    "home-a58": "Programowanie",
+    "home-strong58": "Programowanie",
+    "home-small58": "Podstawa, rozszerzenie i studia"
   },
   "stats": {
     "retention": 93
@@ -194,6 +209,11 @@
     "media:przyroda:img-003": "/assets/subjects/nature-study-illustration.png",
     "media:przyroda:img-007": "/assets/pages/nature-boy-illustration.png",
     "media:programowanie:img-003": "/assets/subjects/coding-study-illustration.png",
-    "media:programowanie:img-007": "/assets/pages/coding-boy-illustration.png"
+    "media:programowanie:img-007": "/assets/pages/coding-boy-illustration.png",
+    "media:home:img-054": "/assets/subjects/historia-nauka-online.png",
+    "media:home:img-055": "/assets/subjects/wos-study-illustration.png",
+    "media:home:img-056": "/assets/subjects/french-study-illustration.png",
+    "media:home:img-057": "/assets/subjects/nature-study-illustration.png",
+    "media:home:img-058": "/assets/subjects/coding-study-illustration.png"
   }
 }
