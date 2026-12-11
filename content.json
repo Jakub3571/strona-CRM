@@ -2,7 +2,20 @@
   "copy": {
     "home-a1": "Wróć na stronę główną",
     "home-a2": "Wróć do poprzedniej strony",
-    "home-a3": "↗ Napisz do nas"
+    "home-a3": "↗ Napisz do nas",
+    "blog-h1": "Blog — wskazówki przed nauką",
+    "blog-p1": "Praktyczne porady, jak uczyć się skuteczniej z korepetytorem.",
+    "blog-post1-title": "Dlaczego nauka z korepetytorem naprawdę działa?",
+    "blog-post1-lead": "Regularne lekcje 1:1 to nie „korepetycje od święta” — to plan, który realnie podnosi oceny i rozumienie przedmiotu.",
+    "post-h1": "Dlaczego nauka z korepetytorem naprawdę działa?",
+    "post-lead": "Regularne lekcje 1:1 to nie „korepetycje od święta” — to plan, który realnie podnosi oceny i rozumienie przedmiotu.",
+    "post-h3a": "Zrozumienie zamiast wkuwania",
+    "post-p1": "Korepetytor tłumaczy materiał na bieżąco i sprawdza, czy uczeń naprawdę rozumie, a nie tylko pamięta. To skraca czas nauki i utrwala wiedzę.",
+    "post-h3b": "Regularność wygrywa z maratonem",
+    "post-p2": "Jedna lekcja w tygodniu przez cały semestr daje więcej niż dziesięć lekcji przed klasówką. Stały rytm buduje nawyk i pewność siebie.",
+    "post-h3c": "Indywidualne tempo",
+    "post-p3": "Na lekcji 1:1 tempo dopasowuje się do ucznia: nadrabiasz zaległości albo przyspieszasz — bez czekania na klasę.",
+    "post-a1": "Wróć do wszystkich artykułów"
   },
   "stats": {
     "retention": 93
