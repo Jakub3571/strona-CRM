@@ -32,7 +32,8 @@
     <meta property="og:site_name" content="Nowoczesne Korepetycje" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:title" content="Kontakt — Nowoczesne Korepetycje" />
-    <meta name="description" />
+    <meta property="og:description" content="Zgłoś potrzebę korepetycji. Dobierzemy korepetytora do przedmiotu, poziomu i celu nauki." />
+    
     <meta property="og:image" content="https://www.nowoczesnekorepetycje.pl/assets/hero-poster.jpg" />
     <meta property="og:url" content="https://www.nowoczesnekorepetycje.pl/kontakt/" />
     <script type="application/ld+json">
@@ -42,14 +43,14 @@
 
 <body class="subpage page-kontakt">
     <div aria-hidden="true" class="site-loader" id="site-loader">
-        <div class="site-loader-inner"><img alt="" data-nk-media="media:kontakt:img-001" height="232"
+        <div class="site-loader-inner"><img alt="Nowoczesne Korepetycje" data-nk-media="media:kontakt:img-001" height="232"
                 src="/assets/brand-logo-full.png" width="250" />
             <p data-nk-slot="kontakt-p1">Ucz się pewniej.</p>
         </div>
     </div><a data-nk-slot="kontakt-a1" class="skip-link" href="#main-content">Przejdź do treści</a>
     <header class="site-header" id="site-header">
         <nav aria-label="Nawigacja główna" class="nav wrap"><a data-nk-slot="kontakt-a2"
-                aria-label="Nowoczesne Korepetycje — strona główna" class="brand" href="/"><img alt=""
+                aria-label="Nowoczesne Korepetycje — strona główna" class="brand" href="/"><img alt="Symbol Nowoczesne Korepetycje"
                     class="brand-symbol" data-nk-media="media:kontakt:img-002" height="48"
                     src="/assets/brand-symbol.png" width="64" /><span>NOWOCZESNE <small
                         data-nk-slot="kontakt-small1">KOREPETYCJE</small></span></a><button
@@ -83,7 +84,7 @@
         <section class="contact-page-grid wrap" id="formularz">
             <form class="inquiry-form reveal short-inquiry" id="inquiry-form">
                 <h2 data-nk-slot="kontakt-h21">Przygotuj zgłoszenie</h2>
-                <div class="response-promise"><span>Odpowiadamy<strong data-nk-slot="kontakt-strong1">w ciągu 2
+                <div class="response-promise"><span>Odpowiadamy <strong data-nk-slot="kontakt-strong1">w ciągu 2
                             h</strong></span></div>
                 <p data-nk-slot="kontakt-p3" class="form-description">Wypełnij formularz, a skontaktujemy się z Tobą.
                 </p>
@@ -134,6 +135,9 @@
                             <option value="Dorosły">Dorosły</option>
                             <option value="studia">Studia</option>
                         </select></div>
+                    <div><label data-nk-slot="kontakt-label5" for="inquiry-goal">Cel nauki (opcjonalnie)</label><input
+                            id="inquiry-goal" maxlength="120" name="goal"
+                            placeholder="np. lepsze oceny przed klasówką" type="text" /></div>
                     <div><label data-nk-slot="kontakt-label4" for="inquiry-phone">Telefon</label>
                         <div class="phone-control"><input aria-label="Numer kierunkowy" class="phone-prefix"
                                 inputmode="tel" maxlength="6" name="phone_prefix" pattern="\+[0-9]{1,4}" required=""
@@ -159,15 +163,15 @@
                                 <p data-nk-slot="kontakt-p6">Podaj przedmiot, poziom i cel nauki.</p>
                             </div>
                         </div><img alt="Uczennica wypełnia zgłoszenie na laptopie" data-nk-media="media:kontakt:img-004"
-                            decoding="async" loading="lazy" src="/assets/pages/contact-step-form-v3.png" />
+                            decoding="async" loading="lazy" src="/assets/pages/contact-step-form-v3.webp" />
                     </li>
                     <li data-nk-slot="kontakt-li2">
                         <div class="contact-step-copy"><span class="contact-step-num">02</span>
                             <div><strong data-nk-slot="kontakt-strong3">Otrzymamy Twoją wiadomość</strong>
-                                <p data-nk-slot="kontakt-p7">Zgłoszenie dotrze do szkoły po wysłaniu formularza.</p>
+                                <p data-nk-slot="kontakt-p7">Zgłoszenie trafi do nas po wysłaniu formularza.</p>
                             </div>
                         </div><img alt="Gotowa wiadomość i przycisk kopiowania" data-nk-media="media:kontakt:img-005"
-                            decoding="async" loading="lazy" src="/assets/pages/contact-step-copy-v3.png" />
+                            decoding="async" loading="lazy" src="/assets/pages/contact-step-copy-v3.webp" />
                     </li>
                     <li data-nk-slot="kontakt-li3">
                         <div class="contact-step-copy"><span class="contact-step-num">03</span>
@@ -175,11 +179,11 @@
                                 <p data-nk-slot="kontakt-p8">Odpowiemy w ciągu 2 godzin i dobierzemy korepetytora.</p>
                             </div>
                         </div><img alt="Telefon z rozmową na Messengerze" data-nk-media="media:kontakt:img-006"
-                            decoding="async" loading="lazy" src="/assets/pages/contact-step-send-v3.png" />
+                            decoding="async" loading="lazy" src="/assets/pages/contact-step-send-v3.webp" />
                     </li>
                 </ol><a data-nk-slot="kontakt-a17" aria-label="Napisz na Messengerze" class="contact-fb-link"
                     href="https://www.facebook.com/profile.php?id=61593535120289" rel="noopener noreferrer"
-                    target="_blank"><span aria-hidden="true" class="fb-mark"><img alt="" height="38"
+                    target="_blank"><span aria-hidden="true" class="fb-mark"><img alt="Ikona Messengera" height="38"
                             src="/assets/social/messenger.svg" width="38" /></span><span>Napisz na
                         Messengerze</span></a>
             </aside>
@@ -188,7 +192,7 @@
     <footer class="page-footer">
         <div class="wrap footer-main">
             <div class="footer-about"><a data-nk-slot="kontakt-a18" aria-label="Nowoczesne Korepetycje — strona główna"
-                    class="footer-wordmark" href="/"><img alt="" data-nk-media="media:kontakt:img-007" height="50"
+                    class="footer-wordmark" href="/"><img alt="Symbol Nowoczesne Korepetycje" data-nk-media="media:kontakt:img-007" height="50"
                         src="/assets/brand-symbol.png" width="62" /><span>NOWOCZESNE <b>KOREPETYCJE</b></span></a>
                 <p data-nk-slot="kontakt-p9">Korepetycje online w całej Polsce.<br />Dobieramy naukę do Twoich potrzeb.
                 </p>
@@ -205,14 +209,14 @@
                     href="/biologia/">Biologia</a><a data-nk-slot="kontakt-a29" href="/chemia/">Chemia</a><a
                     data-nk-slot="kontakt-a30" href="/fizyka/">Fizyka</a><a data-nk-slot="kontakt-a31"
                     href="/geografia/">Geografia</a><a href="/niemiecki/">Język niemiecki</a><a
-                    href="/informatyka/">Informatyka</a><a href="/filozofia/">Filozofia</a></nav>
+                    href="/informatyka/">Informatyka</a><a href="/filozofia/">Filozofia</a><a href="/historia/">Historia</a><a href="/wos/">WOS</a><a href="/francuski/">Język francuski</a><a href="/przyroda/">Przyroda</a><a href="/programowanie/">Programowanie</a></nav>
             <div class="footer-contact"><strong data-nk-slot="kontakt-strong7">Kontakt</strong>
                 <a class="footer-contact-link" href="mailto:korepetycje681@gmail.com">korepetycje681@gmail.com</a>
                 <p data-nk-slot="kontakt-p10">Opowiedz nam, w czym możemy Ci pomóc.</p><a data-nk-slot="kontakt-a32"
                     class="footer-contact-link" href="/kontakt/#formularz">Wypełnij formularz</a><a
                     data-nk-slot="kontakt-a33" class="footer-facebook-link"
                     href="https://www.facebook.com/profile.php?id=61593535120289" rel="noopener noreferrer"
-                    target="_blank"><span aria-hidden="true" class="footer-messenger-icon"><img alt="" height="38"
+                    target="_blank"><span aria-hidden="true" class="footer-messenger-icon"><img alt="Ikona Messengera" height="38"
                             src="/assets/social/messenger.svg" width="38" /></span><span>Napisz na
                         Messengerze</span></a>
                 <div class="footer-socials"><a data-nk-slot="kontakt-a34" aria-label="Instagram"

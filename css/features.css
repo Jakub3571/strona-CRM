@@ -95,7 +95,7 @@
 .contact-form-section .benefit-copy{display:grid;gap:4px}
 .contact-form-section .benefit-copy strong{color:#fff;font-size:clamp(20px,1.5vw,25px);line-height:1.12}
 .contact-form-section .benefit-copy span{color:#e4f1e7;font-size:clamp(13px,.98vw,16px);line-height:1.35}
-.contact-form-section .benefit-art{display:block;width:132px;height:86px;background-image:url('/assets/contact-benefits.png');background-size:300% 100%;background-repeat:no-repeat;filter:drop-shadow(0 5px 8px #002b1b47)}
+.contact-form-section .benefit-art{display:block;width:132px;height:86px;background-image:url('/assets/contact-benefits.webp');background-size:300% 100%;background-repeat:no-repeat;filter:drop-shadow(0 5px 8px #002b1b47)}
 .contact-form-section .benefit-art-online{background-position:left center}
 .contact-form-section .benefit-art-clock{background-position:center center}
 .contact-form-section .benefit-art-personal{background-position:right center}

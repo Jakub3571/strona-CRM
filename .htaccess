@@ -1,5 +1,7 @@
 # Wymuszamy https://www.nowoczesnekorepetycje.pl — 301 z zachowaniem ścieżki i parametrów (A1).
 RewriteEngine On
+# /hiszpanski/ nie prowadzimy już zajęć — 301 na stronę główną
+RewriteRule ^hiszpanski/?$ https://www.nowoczesnekorepetycje.pl/ [R=301,L]
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\.nowoczesnekorepetycje\.pl$ [NC]
 RewriteRule ^(.*)$ https://www.nowoczesnekorepetycje.pl/$1 [R=301,L,QSA]
