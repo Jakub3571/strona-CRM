@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Szablon wpisu bloga: panel CMS (zakładka Blog) tworzy z niego blog/<adres>/index.html. Nie usuwaj znaczników {{...}}. -->
 
 <html lang="pl">
 
@@ -8,9 +9,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta content="#f8faf7" name="theme-color" />
     <title>Dlaczego nauka z korepetytorem naprawdę działa? — Blog Nowoczesne Korepetycje</title>
-    <meta
-        content="Regularne lekcje 1:1 z korepetytorem realnie podnoszą oceny i rozumienie przedmiotu. Zobacz, dlaczego tak jest."
-        name="description" />
+    <meta content="Regularne lekcje 1:1 z korepetytorem realnie podnoszą oceny i rozumienie przedmiotu. Zobacz, dlaczego tak jest." name="description" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link href="/favicon.png" rel="icon" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -21,17 +20,31 @@
     <link href="/css/release.css?v=20261125" rel="stylesheet" />
     <script defer="" src="/js/main.js?v=20261119"></script>
     <script defer="" src="/js/pages.js?v=20261130"></script>
-    <script defer src="/js/content.js?v=20261130"></script>
+    <script defer src="/js/content.js?v=20261217"></script>
+    <script defer="" src="/js/cookie-consent.js?v=20261125"></script>
     <link rel="canonical" href="https://www.nowoczesnekorepetycje.pl/blog/dlaczego-nauka-z-korepetytorem-dziala/" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Nowoczesne Korepetycje" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:title" content="Dlaczego nauka z korepetytorem naprawdę działa? — Blog Nowoczesne Korepetycje" />
-    <meta property="og:description"
-        content="Regularne lekcje 1:1 z korepetytorem realnie podnoszą oceny i rozumienie przedmiotu. Zobacz, dlaczego tak jest." />
+    <meta property="og:description" content="Regularne lekcje 1:1 z korepetytorem realnie podnoszą oceny i rozumienie przedmiotu. Zobacz, dlaczego tak jest." />
     <meta property="og:image" content="https://www.nowoczesnekorepetycje.pl/assets/hero-poster.jpg" />
-    <meta property="og:url"
-        content="https://www.nowoczesnekorepetycje.pl/blog/dlaczego-nauka-z-korepetytorem-dziala/" />
+    <meta property="og:url" content="https://www.nowoczesnekorepetycje.pl/blog/dlaczego-nauka-z-korepetytorem-dziala/" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Dlaczego nauka z korepetytorem naprawdę działa?", "description": "Regularne lekcje 1:1 z korepetytorem realnie podnoszą oceny i rozumienie przedmiotu. Zobacz, dlaczego tak jest.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://www.nowoczesnekorepetycje.pl/blog/dlaczego-nauka-z-korepetytorem-dziala/", "author": {"@type": "Organization", "name": "Nowoczesne Korepetycje"}, "publisher": {"@type": "Organization", "name": "Nowoczesne Korepetycje"}}</script>
+    <style>
+        .blog-post h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.12;margin:8px 0 24px}
+        .blog-post-date{font-size:.95rem;color:#67746c;margin:0}
+        .blog-post-date a{color:inherit}
+        .blog-post-body{font-size:1.08rem;line-height:1.7}
+        .blog-post-body h2{font-size:clamp(1.45rem,3vw,1.8rem);line-height:1.25;margin:36px 0 12px}
+        .blog-post-body h3{font-size:1.25rem;margin:28px 0 10px}
+        .blog-post-body p,.blog-post-body ul,.blog-post-body ol{margin:0 0 16px}
+        .blog-post-body ul,.blog-post-body ol{padding-left:1.4em}
+        .blog-post-body ul,.blog-post-body ol{color:#59635f}
+        .blog-post-body li{margin-bottom:6px}
+        .blog-post-body blockquote{margin:24px 0;padding:12px 20px;border-left:4px solid #78a483;background:#f2f7f1;border-radius:0 12px 12px 0}
+        .blog-post-body a{color:#164e38;text-decoration:underline}
+    </style>
 </head>
 
 <body class="subpage">
@@ -40,7 +53,7 @@
                 class="brand" href="/"><img alt="Logo Nowoczesne Korepetycje" height="64"
                     src="/assets/brand-logo-full.png" width="64" /><span>NOWOCZESNE
                     <small>KOREPETYCJE</small></span></a>
-            <div class="nav-links" id="nav-links"><a href="/blog/">Blog</a><a data-nk-slot="home-a3" aria-current="page" href="/">Strona
+            <div class="nav-links" id="nav-links"><a href="/blog/">Blog</a><a href="/">Strona
                     główna</a>
                 <details class="nav-dropdown">
                     <summary class="">Zajęcia <svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor"
@@ -56,26 +69,15 @@
         </nav>
     </header>
     <main id="main-content">
-        <article class="wrap" style="padding: 48px 0; max-width: 760px;">
-            <h1 data-nk-slot="post-h1">Dlaczego nauka z korepetytorem naprawdę działa?</h1>
-            <p data-nk-slot="post-lead" class="hero-lede">Regularne lekcje 1:1 to nie „korepetycje od święta” — to plan,
-                który realnie podnosi oceny i rozumienie przedmiotu.</p>
-
-            <h3 data-nk-slot="post-h3a">Zrozumienie zamiast wkuwania</h3>
-            <p data-nk-slot="post-p1">Korepetytor tłumaczy materiał na bieżąco i sprawdza, czy uczeń naprawdę rozumie, a
-                nie tylko pamięta. To skraca czas nauki i utrwala wiedzę.</p>
-
-            <h3 data-nk-slot="post-h3b">Regularność wygrywa z maratonem</h3>
-            <p data-nk-slot="post-p2">Jedna lekcja w tygodniu przez cały semestr daje więcej niż dziesięć lekcji przed
-                klasówką. Stały rytm buduje nawyk i pewność siebie.</p>
-
-            <h3 data-nk-slot="post-h3c">Indywidualne tempo</h3>
-            <p data-nk-slot="post-p3">Na lekcji 1:1 tempo dopasowuje się do ucznia: nadrabiasz zaległości albo
-                przyspieszasz — bez czekania na klasę.</p>
-
+        <article class="wrap blog-post" style="padding: 48px 0; max-width: 760px;">
+            <p class="blog-post-date"><a href="/blog/">Blog</a> · <time datetime="2026-12-11">11 grudnia 2026</time></p>
+            <h1>Dlaczego nauka z korepetytorem naprawdę działa?</h1>
+            <div class="blog-post-body">
+<p><strong>Regularne lekcje 1:1 to nie „korepetycje od święta” — to plan, który realnie podnosi oceny i rozumienie przedmiotu.</strong></p><h2>Zrozumienie zamiast wkuwania</h2><p>Korepetytor tłumaczy materiał na bieżąco i sprawdza, czy uczeń naprawdę rozumie, a nie tylko pamięta. To skraca czas nauki i utrwala wiedzę.</p><h2>Regularność wygrywa z maratonem</h2><p>Jedna lekcja w tygodniu przez cały semestr daje więcej niż dziesięć lekcji przed klasówką. Stały rytm buduje nawyk i pewność siebie.</p><h2>Indywidualne tempo</h2><p>Na lekcji 1:1 tempo dopasowuje się do ucznia: nadrabiasz zaległości albo przyspieszasz — bez czekania na klasę.</p>
+            </div>
             <p style="margin-top: 32px;"><a class="button button-primary" href="/kontakt/#formularz">Zacznij naukę z
                     nami</a></p>
-            <p style="margin-top: 16px;"><a data-nk-slot="post-a1" href="/blog/">Wróć do wszystkich artykułów</a></p>
+            <p style="margin-top: 16px;"><a href="/blog/">Wróć do wszystkich artykułów</a></p>
         </article>
     </main>
     <footer class="page-footer">

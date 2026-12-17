@@ -108,3 +108,23 @@
     });
   }
 })();
+
+// Licznik odwiedzin: adres podstrony + skąd przyszła osoba -> POST /api/visit.
+// Działa tylko po zgodzie na „Pomiar odwiedzin” w banerze cookies (nk_cookie_choice = accepted).
+// Wyniki widać w panelu CMS (zakładka „Statystyki”). Wizyty z przeglądarki, w której
+// otwierano panel, nie są liczone.
+(() => {
+  const send = () => {
+    try {
+      if (location.pathname.startsWith("/cms") || localStorage.getItem("nk-no-stats") === "1") return;
+      if (localStorage.getItem("nk_cookie_choice") !== "accepted") return;
+      const ref = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : "";
+      const data = JSON.stringify({ p: location.pathname, r: ref });
+      if (!(navigator.sendBeacon && navigator.sendBeacon("/api/visit", new Blob([data], { type: "application/json" })))) {
+        fetch("/api/visit", { method: "POST", body: data, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+      }
+    } catch (_) {}
+  };
+  send();
+  window.addEventListener("nk-consent-accepted", send, { once: true });
+})();

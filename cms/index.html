@@ -4,57 +4,162 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Panel CMS — Nowoczesne Korepetycje</title>
-     <link rel="stylesheet" href="cms.css?v=20261126" />
+    <title>Panel strony — Nowoczesne Korepetycje</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="cms.css?v=20261217" />
   </head>
   <body>
     <header class="cms-top">
-      <div>
-        <strong>Panel CMS</strong>
-        <span class="cms-sub">edycja napisów na stronie — zapis bezpośrednio do <code>content.json</code></span>
+      <div class="cms-brand">
+        <strong>Panel strony</strong>
+        <span>Nowoczesne Korepetycje</span>
       </div>
-      <div class="cms-actions">
-<button id="save" class="primary" type="button">Zapisz zmiany</button>
-        <button id="restore" type="button" title="Wraca do wersji sprzed ostatniego zapisu (kopia lokalna w przeglądarce)">Przywróć ostatnią kopię</button>
-        <a id="open-site" href="/" target="_blank" rel="noopener">Otwórz stronę ↗</a>
-      </div>
+      <nav class="cms-tabs" aria-label="Sekcje panelu">
+        <button type="button" data-tab="stats">📊 Statystyki</button>
+        <button type="button" data-tab="content">✏️ Treść stron</button>
+        <button type="button" data-tab="blog">📝 Blog</button>
+      </nav>
+      <a class="cms-site-link" href="/" target="_blank" rel="noopener">Otwórz stronę ↗</a>
     </header>
-    <div class="cms-layout">
-      <nav id="pages" class="cms-nav" aria-label="Strony"></nav>
-      <main class="cms-main">
-        <p id="status" class="cms-status">Ładowanie…</p>
-        <section class="cms-block">
-          <h2>Liczby na stronie głównej</h2>
-          <div class="cms-stats">
-            <label>Korepetytorzy <input id="stat-tutors" type="number" min="0" /></label>
-            <label>Uczniowie <input id="stat-students" type="number" min="0" /></label>
-            <label>Zostają na dłużej (%) <input id="stat-retention" type="number" min="0" max="100" /></label>
-          </div>
-        </section>
-        <section class="cms-block">
-          <h2>Napisy na wybranej stronie <small>(puste pole = element znika ze strony)</small></h2>
-          <div id="slots" class="cms-fields"></div>
-        </section>
-        <section class="cms-block">
-          <h2>Obrazki na wybranej stronie (opcjonalnie)</h2>
-          <div id="images" class="cms-fields"></div>
-        </section>
-        <section class="cms-block">
-          <h2>Opinie na stronie głównej (tekst pod zrzutami ekranu)</h2>
-          <div id="reviews"></div>
-          <button id="review-add" type="button">+ Dodaj opinię</button>
-        </section>
- <section class="cms-block">
-          <h2>Podgląd zmian przed zapisem <small>(stare przekreślone, nowe zielone — „Zapisz zmiany” to zastosuje)</small></h2>
-          <div id="changes-list" class="cms-changes"><p class="cms-changes-empty">Brak zmian — edytuj pola powyżej.</p></div>
-        </section>
-        <details class="cms-block cms-fallback">
-          <summary>Awaryjnie: ręczny zapis JSON (gdy serwer nie przyjął zapisu)</summary>
-          <textarea id="output" readonly placeholder="Tu pojawi się JSON — skopiuj go do pliku content.json w głównym folderze"></textarea>
-          <button id="copy" type="button">Kopiuj JSON</button>
+
+    <!-- ===================== STATYSTYKI ===================== -->
+    <section id="tab-stats" class="cms-tab" hidden>
+      <div class="cms-page-head">
+        <div>
+          <h1>Ile osób odwiedza stronę</h1>
+          <p class="muted">Liczymy osoby, które w banerze cookies zgodziły się na pomiar odwiedzin. Jedna osoba liczy się raz na dzień, nawet jeśli obejrzy kilka podstron.</p>
+        </div>
+        <div class="cms-range" role="group" aria-label="Zakres dni">
+          <button type="button" data-days="7">7 dni</button>
+          <button type="button" data-days="30" class="active">30 dni</button>
+          <button type="button" data-days="90">90 dni</button>
+        </div>
+      </div>
+      <div class="cms-kpis" id="kpis"></div>
+      <div class="cms-card">
+        <div class="cms-card-head">
+          <h2>Odwiedzający dzień po dniu</h2>
+          <span class="muted" id="chart-hint">Najedź na słupek, aby zobaczyć szczegóły</span>
+        </div>
+        <div class="cms-chart" id="chart"></div>
+        <details class="cms-table-view">
+          <summary>Pokaż jako tabelę</summary>
+          <div id="chart-table"></div>
         </details>
-      </main>
-    </div>
-    <script src="cms.js?v=20261126"></script>
+      </div>
+      <div class="cms-two">
+        <div class="cms-card">
+          <h2>Najczęściej oglądane strony</h2>
+          <div id="top-pages" class="cms-bars"></div>
+        </div>
+        <div class="cms-card">
+          <h2>Skąd przychodzą</h2>
+          <div id="top-sources" class="cms-bars"></div>
+        </div>
+      </div>
+      <label class="cms-check"><input type="checkbox" id="no-stats" checked /> Nie licz moich wizyt z tej przeglądarki</label>
+    </section>
+
+    <!-- ===================== TREŚĆ STRON ===================== -->
+    <section id="tab-content" class="cms-tab" hidden>
+      <div class="cms-editor">
+        <aside class="cms-side">
+          <input id="page-search" type="search" placeholder="Szukaj strony lub tekstu…" />
+          <nav id="pages" aria-label="Strony"></nav>
+        </aside>
+        <div class="cms-form">
+          <div class="cms-form-head">
+            <h1 id="page-title">Strona główna</h1>
+            <p class="muted">Kliknij tekst w podglądzie obok albo wybierz pole poniżej. Zmiany widać od razu w podglądzie.</p>
+          </div>
+          <p id="status" class="cms-status" hidden></p>
+          <div id="fields"></div>
+        </div>
+        <div class="cms-preview">
+          <div class="cms-preview-bar">
+            <span>Podgląd strony</span>
+            <div class="cms-device" role="group" aria-label="Rozmiar podglądu">
+              <button type="button" data-w="desktop" class="active" title="Komputer">🖥️</button>
+              <button type="button" data-w="mobile" title="Telefon">📱</button>
+            </div>
+            <a id="open-page" href="/" target="_blank" rel="noopener">Otwórz ↗</a>
+          </div>
+          <div class="cms-frame-wrap"><iframe id="preview" title="Podgląd strony"></iframe></div>
+        </div>
+      </div>
+      <div class="cms-savebar" id="savebar">
+        <span id="changes-count">Brak niezapisanych zmian</span>
+        <button type="button" id="show-changes">Pokaż zmiany</button>
+        <button type="button" id="discard">Cofnij wszystko</button>
+        <button type="button" id="save" class="primary">Zapisz na stronie</button>
+      </div>
+      <dialog id="changes-dialog" class="cms-dialog">
+        <h2>Co się zmieni na stronie</h2>
+        <p class="muted">Stary tekst przekreślony, nowy na zielono.</p>
+        <div id="changes-list" class="cms-changes"></div>
+        <details class="cms-fallback">
+          <summary>Awaryjnie: ręczny zapis JSON</summary>
+          <textarea id="output" readonly placeholder="Tu pojawi się JSON — skopiuj go do pliku content.json"></textarea>
+          <div class="row">
+            <button id="copy" type="button">Kopiuj JSON</button>
+            <button id="restore" type="button">Przywróć kopię sprzed ostatniego zapisu</button>
+          </div>
+        </details>
+        <form method="dialog"><button class="primary">Zamknij</button></form>
+      </dialog>
+    </section>
+
+    <!-- ===================== BLOG ===================== -->
+    <section id="tab-blog" class="cms-tab" hidden>
+      <div id="blog-list-view">
+        <div class="cms-page-head">
+          <div>
+            <h1>Wpisy na blogu</h1>
+            <p class="muted">Wpis od razu pojawia się na stronie /blog/ i w mapie strony dla Google.</p>
+          </div>
+          <button type="button" id="post-new" class="primary big">+ Nowy wpis</button>
+        </div>
+        <div id="posts" class="cms-posts"></div>
+      </div>
+      <div id="blog-edit-view" hidden>
+        <div class="cms-page-head">
+          <button type="button" id="post-back" class="link">← Wszystkie wpisy</button>
+        </div>
+        <div class="cms-post-editor">
+          <label class="cms-label">Tytuł wpisu
+            <input id="post-title" class="cms-title-input" placeholder="np. Jak przygotować się do matury z matematyki" maxlength="120" />
+          </label>
+          <label class="cms-label">Krótki opis <small>— widać go na liście wpisów i w wynikach Google (najlepiej 1–2 zdania)</small>
+            <textarea id="post-desc" rows="2" maxlength="300" placeholder="O czym jest wpis, w jednym–dwóch zdaniach."></textarea>
+            <span class="cms-counter" id="desc-count">0 / 160</span>
+          </label>
+          <div class="cms-label">Treść
+            <div class="cms-toolbar" role="toolbar" aria-label="Formatowanie">
+              <button type="button" data-cmd="h2" title="Śródtytuł">Śródtytuł</button>
+              <button type="button" data-cmd="p" title="Zwykły tekst">Tekst</button>
+              <button type="button" data-cmd="bold" title="Pogrubienie (Ctrl+B)"><b>B</b></button>
+              <button type="button" data-cmd="italic" title="Kursywa (Ctrl+I)"><i>I</i></button>
+              <button type="button" data-cmd="ul" title="Lista punktowana">• Lista</button>
+              <button type="button" data-cmd="ol" title="Lista numerowana">1. Lista</button>
+              <button type="button" data-cmd="quote" title="Wyróżniony cytat">❝ Cytat</button>
+              <button type="button" data-cmd="link" title="Wstaw link">🔗 Link</button>
+            </div>
+            <div id="post-body" class="cms-rich" contenteditable="true" data-placeholder="Zacznij pisać tutaj… Użyj „Śródtytuł”, żeby podzielić tekst na części."></div>
+          </div>
+          <details class="cms-advanced">
+            <summary>Adres wpisu (opcjonalnie)</summary>
+            <label class="cms-label">/blog/<input id="post-slug" placeholder="tworzy się sam z tytułu" />/</label>
+          </details>
+          <p id="post-status" class="cms-status" hidden></p>
+          <div class="cms-post-actions">
+            <button type="button" id="post-save" class="primary big">Opublikuj wpis</button>
+            <a id="post-view" target="_blank" rel="noopener" hidden>Zobacz wpis na stronie ↗</a>
+            <button type="button" id="post-delete" class="danger" hidden>Usuń wpis</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="cms.js?v=20261217"></script>
   </body>
 </html>

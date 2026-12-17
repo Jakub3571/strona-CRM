@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Szablon wpisu bloga: panel CMS (zakładka Blog) tworzy z niego blog/<adres>/index.html. Nie usuwaj znaczników {{...}}. -->
+
+<html lang="pl">
+
+<head>
+    <script defer="" src="/js/release.js?v=20261119"></script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#f8faf7" name="theme-color" />
+    <title>{{TITLE}}</title>
+    <meta content="{{DESCRIPTION}}" name="description" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="/favicon.png" rel="icon" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link href="/css/base.css?v=20261119" rel="stylesheet" />
+    <link href="/css/pages.css?v=20261130" rel="stylesheet" />
+    <link href="/css/features.css?v=20261119" rel="stylesheet" />
+    <link href="/css/mobile.css?v=20261119" rel="stylesheet" />
+    <link href="/css/release.css?v=20261125" rel="stylesheet" />
+    <script defer="" src="/js/main.js?v=20261119"></script>
+    <script defer="" src="/js/pages.js?v=20261130"></script>
+    <script defer src="/js/content.js?v=20261217"></script>
+    <script defer="" src="/js/cookie-consent.js?v=20261125"></script>
+    <link rel="canonical" href="{{URL}}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nowoczesne Korepetycje" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="{{TITLE}}" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <meta property="og:image" content="https://www.nowoczesnekorepetycje.pl/assets/hero-poster.jpg" />
+    <meta property="og:url" content="{{URL}}" />
+    <script type="application/ld+json">{{JSONLD}}</script>
+    <style>
+        .blog-post h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.12;margin:8px 0 24px}
+        .blog-post-date{font-size:.95rem;color:#67746c;margin:0}
+        .blog-post-date a{color:inherit}
+        .blog-post-body{font-size:1.08rem;line-height:1.7}
+        .blog-post-body h2{font-size:clamp(1.45rem,3vw,1.8rem);line-height:1.25;margin:36px 0 12px}
+        .blog-post-body h3{font-size:1.25rem;margin:28px 0 10px}
+        .blog-post-body p,.blog-post-body ul,.blog-post-body ol{margin:0 0 16px}
+        .blog-post-body ul,.blog-post-body ol{padding-left:1.4em}
+        .blog-post-body ul,.blog-post-body ol{color:#59635f}
+        .blog-post-body li{margin-bottom:6px}
+        .blog-post-body blockquote{margin:24px 0;padding:12px 20px;border-left:4px solid #78a483;background:#f2f7f1;border-radius:0 12px 12px 0}
+        .blog-post-body a{color:#164e38;text-decoration:underline}
+    </style>
+</head>
+
+<body class="subpage">
+    <header class="site-header">
+        <nav aria-label="Nawigacja główna" class="nav wrap"><a aria-label="Nowoczesne Korepetycje — strona główna"
+                class="brand" href="/"><img alt="Logo Nowoczesne Korepetycje" height="64"
+                    src="/assets/brand-logo-full.png" width="64" /><span>NOWOCZESNE
+                    <small>KOREPETYCJE</small></span></a>
+            <div class="nav-links" id="nav-links"><a href="/blog/">Blog</a><a href="/">Strona
+                    główna</a>
+                <details class="nav-dropdown">
+                    <summary class="">Zajęcia <svg aria-hidden="true" class="ui-icon" fill="none" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg></summary>
+                    <div class="dropdown-panel"><a href="/matematyka/">Matematyka</a><a href="/angielski/">Język angielski</a><a href="/polski/">Język polski</a><a href="/niemiecki/">Język niemiecki</a><a href="/biologia/">Biologia</a><a href="/chemia/">Chemia</a><a href="/fizyka/">Fizyka</a><a href="/geografia/">Geografia</a><a href="/informatyka/">Informatyka</a><a href="/filozofia/">Filozofia</a><a href="/historia/">Historia</a><a href="/wos/">WOS</a><a href="/francuski/">Język francuski</a><a href="/przyroda/">Przyroda</a><a href="/programowanie/">Programowanie</a></div>
+                </details><a data-nk-slot="home-a12" href="/cennik/">Cennik</a><a data-nk-slot="home-a13"
+                    href="/jak-uczymy/">Jak uczymy</a><a data-nk-slot="home-a14" href="/o-nas/">O nas</a><a
+                    data-nk-slot="home-a15" href="/kontakt/">Kontakt</a><a data-nk-slot="home-a16" class="nav-cta"
+                    href="/kontakt/#formularz">Zacznij naukę z nami</a>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content">
+        <article class="wrap blog-post" style="padding: 48px 0; max-width: 760px;">
+            <p class="blog-post-date"><a href="/blog/">Blog</a> · <time datetime="{{DATE_ISO}}">{{DATE}}</time></p>
+            <h1>{{H1}}</h1>
+            <div class="blog-post-body">
+{{BODY}}
+            </div>
+            <p style="margin-top: 32px;"><a class="button button-primary" href="/kontakt/#formularz">Zacznij naukę z
+                    nami</a></p>
+            <p style="margin-top: 16px;"><a href="/blog/">Wróć do wszystkich artykułów</a></p>
+        </article>
+    </main>
+    <footer class="page-footer">
+        <div class="wrap footer-main">
+            <div class="footer-about"><a aria-label="Nowoczesne Korepetycje — strona główna" class="footer-wordmark"
+                    href="/"><img alt="Symbol Nowoczesne Korepetycje" height="50" src="/assets/brand-symbol.png" width="62" /><span>NOWOCZESNE
+                        <b>KOREPETYCJE</b></span></a>
+                <p>Korepetycje online w całej Polsce.<br />Dobieramy naukę do Twoich potrzeb.</p>
+            </div>
+            <nav aria-label="Odkryj stronę" class="footer-navigation"><strong>Odkryj</strong><a href="/">Strona
+                    główna</a><a href="/blog/">Blog</a><a href="/cennik/">Cennik</a><a href="/kontakt/">Kontakt</a>
+            </nav>
+            <nav aria-label="Dokumenty strony" class="legal-footer-links"><a href="/polityka-prywatnosci/">Polityka
+                    prywatności</a><a href="/polityka-cookies/">Cookies</a><a href="/regulamin/">Regulamin strony</a>
+            </nav>
+            <p class="footer-company">Nowoczesne Korepetycje Sp. z o.o. · ul. Słoneczna 26 lok. 4, 77-100 Bytów · KRS
+                0001239408 · NIP 8421802511 · REGON 544652218</p>
+        </div>
+    </footer>
+</body>
+
+</html>
