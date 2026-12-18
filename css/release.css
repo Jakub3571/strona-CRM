@@ -406,3 +406,11 @@
 
 /* SEO: fraza kluczowa w H1 (dawniej osobny akapit .eyebrow nad nagłówkiem) */
 .hero #hero-title .hero-keyword{display:flex!important;margin:0 0 22px;font-weight:650!important;letter-spacing:0!important;line-height:1.4}
+/* Stopka: podpis autora strony */
+.page-footer .footer-credit{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:#6a7f73}
+.page-footer .footer-credit a{color:#274b39;font-weight:600;text-decoration:none}
+.page-footer .footer-credit a:hover{text-decoration:underline;color:#087043}
+.mini-footer{padding:18px 20px 22px;text-align:center}
+.mini-footer .footer-credit{margin:0;font-size:13px;color:#6a7f73}
+.mini-footer .footer-credit a{color:#274b39;font-weight:600;text-decoration:none}
+.mini-footer .footer-credit a:hover{text-decoration:underline;color:#087043}
